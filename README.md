@@ -95,7 +95,7 @@ Cloud saves behave differently when Steam did not launch the game. `tools/cloud.
   before it saves, and the screen stays black meanwhile. Wait for the title screen; quitting earlier loses the world's
   changes.
 - **The frame rate falls when the Mac heats up.** Standing at a well lit spot, a MacBook Air (which has no fan) went from
-  60 fps to between 25 and 40 within two minutes: macOS raised its thermal pressure to heavy and the graphics chip was
+  60 fps to between 20 and 40 within two minutes: macOS raised its thermal pressure to heavy and the graphics chip was
   fully busy. This is treated as a limit of the machine (see Measurements).
 - **Mod support is not an objective of this port.** Mods might work, but it is not guaranteed.
 - Crossplay (with players outside Steam) is disabled: its library exists only for Windows. Joining by Game ID through
