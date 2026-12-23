@@ -1,7 +1,7 @@
 # Third-party notices
 
 Parts of this repository come from, or modify, other MIT-licensed projects. Their copyright notices are below,
-followed by the licence text they share.
+followed by the license text they share.
 
 | Here | From | Copyright |
 |---|---|---|
@@ -11,7 +11,7 @@ followed by the licence text they share.
 `src/layouts/compute_shader.json` was generated from the type-tree database in
 [UnityPy](https://github.com/K0lb3/UnityPy) (MIT).
 
-The build also downloads tools and libraries that are not included here and keep their own licences: game-porter,
+The build also downloads tools and libraries that are not included here and keep their own licenses: game-porter,
 HLSLcc, Mono.Cecil, Unity's macOS player and Burst compiler, sentry-native, steamcmd and Valve's `libsteam_api`.
 
 ## MIT License

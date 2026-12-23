@@ -36,15 +36,15 @@ STEAM_USER=your_steam_login ./build.sh   # downloads the game and builds the app
 ```
 
 steamcmd asks for your password and Steam Guard code itself; this project never sees or stores them. The first build
-downloads about 5 GB (the Unity editor package) and takes a while. Downloads are kept in `work/cache/`. `STEAM_USER`
-can also go in a `.env` file.
+downloads about 5 GB (the Unity editor package) and takes a while. Downloads are kept in `work/cache/`. If you put
+`STEAM_USER=your_steam_login` in a `.env` file next to `build.sh`, you can run plain `./build.sh`.
 
 **After a game update**, delete `work/source` and `work/source-windows` (the build reuses them otherwise), then run
-the build and install commands again.
+the build and install commands again. An update can break the port: only 1.3.1.3 has been tried.
 
 | You provide | Installed by `./build.sh deps` | Downloaded by the build |
 |---|---|---|
-| Apple Silicon Mac | .NET SDK 10+ | steamcmd, and the game's Linux and Windows files |
+| Apple Silicon Mac | .NET SDK 10+ | steamcmd; the game's Windows files, and its Linux files for the Steam library code |
 | Command Line Tools | Python 3.11+ | Unity editor package matching the game |
 | Steam, with the game | jq | [game-porter](https://github.com/HYP0x08/game-porter) and HLSLcc (both pinned) |
 | | sentry-native (optional) | Unity Burst and `libsteam_api.dylib` (checksummed), Mono.Cecil |
@@ -62,13 +62,12 @@ that use mod items may lose them when played without mods (a precaution, not tes
 If your cloud characters are missing the first time, don't create new ones: quit with the game's Quit button and open
 it again. Steam downloads cloud files as a session closes.
 
-**From Steam's Play button (optional, not yet tried):** `./build.sh steam-setup`. Mac Steam only offers Play for a
-Windows-only game when the whole client runs in Windows mode, so this adds `@sSteamCmdForcePlatformType windows` to
-Steam's `steam_dev.cfg`. While it is there, Mac versions of your **other** games are not kept up to date and Steam may
-not update itself. `./build.sh steam-undo` removes it. Without changing Steam you can also use *Add a Non-Steam Game*.
-
 Mod support is not guaranteed (see Known issues). For troubleshooting, `./build.sh run` skips the launch window and
 writes `work/Player.log` (add `-safemode` for no mods); it also needs Steam running.
+
+The installed app writes its log to `~/Library/Logs/Pugstorm/Core Keeper/Player.log`. To report a problem,
+[open an issue](https://github.com/kramer2005/core-keeper-mac/issues) with your Mac model, macOS and game versions and
+what happened. Read a log before you attach it: it may contain your user name or Steam ID.
 
 ## Saves
 
@@ -86,8 +85,10 @@ Cloud saves behave differently when Steam did not launch the game. `tools/cloud.
 |---|---|
 | `tools/cloud.sh status` | what is saved locally, what Steam has downloaded, last sync result |
 | `tools/cloud.sh import <folder>` | copy in saves from a Windows save folder or Steam's web download |
-| `tools/cloud.sh reset` | clear a stuck sync conflict (quit Steam first; everything is backed up) |
-| `tools/cloud.sh take-cloud <file>...` | after a reset, take Steam's downloaded copy of the named files |
+| `tools/cloud.sh reset` | clear a stuck sync conflict; the files it moves are backed up |
+| `tools/cloud.sh take-cloud <file>...` | after you settle a conflict in Steam by keeping the cloud copy, copy those files into the port's saves |
+
+`reset` and `import` need both Steam and the game closed; `take-cloud` needs the game closed.
 
 ## Known issues
 
@@ -100,6 +101,7 @@ Cloud saves behave differently when Steam did not launch the game. `tools/cloud.
 - **Mod support is not an objective of this port.** Mods might work, but it is not guaranteed.
 - Crossplay (with players outside Steam) is disabled: its library exists only for Windows. Joining by Game ID through
   Steam works.
+- Discord status and invites don't work: the game's Discord library is replaced by an empty stand-in.
 - Controllers use Unity's input (the game's own controller plugin has no Mac version) and are untested.
 
 ## Measurements
@@ -115,10 +117,19 @@ each, so treat small differences as noise.
 
 So the blur is on, as on Windows. Retina rendering is off, which draws a quarter of the pixels; it did not stop the
 slide, and the picture is scaled up by macOS. To get Retina back, set `NSHighResolutionCapable` to `true` in `build.sh`
-and run `./build.sh finish` and `./build.sh install`. `MACPORT_NOBLUR=1` turns the blur off;
-`MACPORT_STATS=1` and F9 time a one-minute window.
+and run `./build.sh finish` and `./build.sh install`.
 
-The same spot again, 1710x1073 with the blur on, while the Mac's load was logged (3 minutes standing):
+Switches for the installed app are set when you open it (quit the game first):
+
+```sh
+open --env MACPORT_NOBLUR=1 -a "Core Keeper"   # turns the light blur off
+open --env MACPORT_STATS=1 -a "Core Keeper"    # logs frame times; F9 (often fn+F9) times one minute
+```
+
+The results go to the log (see Play).
+
+The same spot again, 1710x1073 with the blur on, while the Mac's load was logged (3 minutes standing). This run was
+made later, after unneeded background programs were removed, so don't compare it directly with the runs above:
 
 | Time standing | Frame rate | Graphics chip busy | Thermal pressure |
 |---|---|---|---|
@@ -138,9 +149,13 @@ little, so the graphics chip is what runs out. Whether the converted shaders cou
 | `shaders` | game-porter (plus `src/patches/`) converts data and DirectX shaders to Metal |
 | `finish` | `tools/managed-patch` adapts the game's code, the Windows graphics threading setting is removed from `boot.config`, Retina rendering is turned off, `tools/compute-port` converts compute shaders, `tools/burst` compiles the game's jobs for arm64, then icon, metadata, libraries and ad-hoc signing |
 
+`finish` also adds a small helper library to the game (`tools/rp-probe`). It sets the save folder, reads the
+`MACPORT_*` switches, and closes the game if no new frame is drawn for 30 seconds (`MACPORT_NO_WATCHDOG=1` turns that
+off).
+
 ## License
 
 The port's code is MIT-licensed ([LICENSE](LICENSE)). Parts are adapted from other projects, above all
 [Schedule-I-macport](https://github.com/grovebit/Schedule-I-macport): see
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The licence covers only this repository's code, not the game or
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The license covers only this repository's code, not the game or
 anything the build produces from it.
