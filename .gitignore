@@ -1,0 +1,28 @@
+# Allow-list: the repository holds only what a clean install needs. Everything else is ignored, including build
+# output, downloads, game files (never commit them), local notes and editor or agent settings.
+*
+!*/
+!/.gitignore
+!/README.md
+!/LICENSE
+!/THIRD_PARTY_NOTICES.md
+!/build.sh
+!/src/**
+!/tools/exe_resources.py
+!/tools/steam-launch.sh
+!/tools/cloud.sh
+!/tools/burst/burst_aot.py
+!/tools/compute-port/compute_port.py
+!/tools/compute-port/dxbc_decls.py
+!/tools/managed-patch/Program.cs
+!/tools/managed-patch/managed-patch.csproj
+!/tools/rp-probe/RpProbe.cs
+!/tools/rp-probe/Paths.cs
+!/tools/rp-probe/RpProbe.csproj
+# never, even inside an allowed folder
+work/
+build/
+obj/
+bin/
+__pycache__/
+.DS_Store

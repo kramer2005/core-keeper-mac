@@ -1,0 +1,1628 @@
+{
+ "TypeName": "ComputeShader",
+ "Name": "Base",
+ "ByteSize": -1,
+ "MetaFlag": 32768,
+ "TypeFlags": 0,
+ "Version": 1,
+ "Level": 0,
+ "SubNodes": [
+  {
+   "TypeName": "string",
+   "Name": "m_Name",
+   "ByteSize": -1,
+   "MetaFlag": 557057,
+   "TypeFlags": 0,
+   "Version": 1,
+   "Level": 1,
+   "SubNodes": [
+    {
+     "TypeName": "Array",
+     "Name": "Array",
+     "ByteSize": -1,
+     "MetaFlag": 540673,
+     "TypeFlags": 1,
+     "Version": 1,
+     "Level": 2,
+     "SubNodes": [
+      {
+       "TypeName": "int",
+       "Name": "size",
+       "ByteSize": 4,
+       "MetaFlag": 524289,
+       "TypeFlags": 0,
+       "Version": 1,
+       "Level": 3,
+       "SubNodes": []
+      },
+      {
+       "TypeName": "char",
+       "Name": "data",
+       "ByteSize": 1,
+       "MetaFlag": 524289,
+       "TypeFlags": 0,
+       "Version": 1,
+       "Level": 3,
+       "SubNodes": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "TypeName": "vector",
+   "Name": "variants",
+   "ByteSize": -1,
+   "MetaFlag": 32768,
+   "TypeFlags": 0,
+   "Version": 1,
+   "Level": 1,
+   "SubNodes": [
+    {
+     "TypeName": "Array",
+     "Name": "Array",
+     "ByteSize": -1,
+     "MetaFlag": 49152,
+     "TypeFlags": 1,
+     "Version": 1,
+     "Level": 2,
+     "SubNodes": [
+      {
+       "TypeName": "int",
+       "Name": "size",
+       "ByteSize": 4,
+       "MetaFlag": 0,
+       "TypeFlags": 0,
+       "Version": 1,
+       "Level": 3,
+       "SubNodes": []
+      },
+      {
+       "TypeName": "ComputeShaderPlatformVariant",
+       "Name": "data",
+       "ByteSize": -1,
+       "MetaFlag": 32768,
+       "TypeFlags": 0,
+       "Version": 2,
+       "Level": 3,
+       "SubNodes": [
+        {
+         "TypeName": "int",
+         "Name": "targetRenderer",
+         "ByteSize": 4,
+         "MetaFlag": 0,
+         "TypeFlags": 0,
+         "Version": 1,
+         "Level": 4,
+         "SubNodes": []
+        },
+        {
+         "TypeName": "int",
+         "Name": "targetLevel",
+         "ByteSize": 4,
+         "MetaFlag": 0,
+         "TypeFlags": 0,
+         "Version": 1,
+         "Level": 4,
+         "SubNodes": []
+        },
+        {
+         "TypeName": "vector",
+         "Name": "kernels",
+         "ByteSize": -1,
+         "MetaFlag": 32768,
+         "TypeFlags": 0,
+         "Version": 1,
+         "Level": 4,
+         "SubNodes": [
+          {
+           "TypeName": "Array",
+           "Name": "Array",
+           "ByteSize": -1,
+           "MetaFlag": 49152,
+           "TypeFlags": 1,
+           "Version": 1,
+           "Level": 5,
+           "SubNodes": [
+            {
+             "TypeName": "int",
+             "Name": "size",
+             "ByteSize": 4,
+             "MetaFlag": 0,
+             "TypeFlags": 0,
+             "Version": 1,
+             "Level": 6,
+             "SubNodes": []
+            },
+            {
+             "TypeName": "ComputeShaderKernelParent",
+             "Name": "data",
+             "ByteSize": -1,
+             "MetaFlag": 32768,
+             "TypeFlags": 0,
+             "Version": 3,
+             "Level": 6,
+             "SubNodes": [
+              {
+               "TypeName": "string",
+               "Name": "name",
+               "ByteSize": -1,
+               "MetaFlag": 32768,
+               "TypeFlags": 0,
+               "Version": 1,
+               "Level": 7,
+               "SubNodes": [
+                {
+                 "TypeName": "Array",
+                 "Name": "Array",
+                 "ByteSize": -1,
+                 "MetaFlag": 16385,
+                 "TypeFlags": 1,
+                 "Version": 1,
+                 "Level": 8,
+                 "SubNodes": [
+                  {
+                   "TypeName": "int",
+                   "Name": "size",
+                   "ByteSize": 4,
+                   "MetaFlag": 1,
+                   "TypeFlags": 0,
+                   "Version": 1,
+                   "Level": 9,
+                   "SubNodes": []
+                  },
+                  {
+                   "TypeName": "char",
+                   "Name": "data",
+                   "ByteSize": 1,
+                   "MetaFlag": 1,
+                   "TypeFlags": 0,
+                   "Version": 1,
+                   "Level": 9,
+                   "SubNodes": []
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "TypeName": "vector",
+               "Name": "uniqueVariants",
+               "ByteSize": -1,
+               "MetaFlag": 32768,
+               "TypeFlags": 0,
+               "Version": 1,
+               "Level": 7,
+               "SubNodes": [
+                {
+                 "TypeName": "Array",
+                 "Name": "Array",
+                 "ByteSize": -1,
+                 "MetaFlag": 49152,
+                 "TypeFlags": 1,
+                 "Version": 1,
+                 "Level": 8,
+                 "SubNodes": [
+                  {
+                   "TypeName": "int",
+                   "Name": "size",
+                   "ByteSize": 4,
+                   "MetaFlag": 0,
+                   "TypeFlags": 0,
+                   "Version": 1,
+                   "Level": 9,
+                   "SubNodes": []
+                  },
+                  {
+                   "TypeName": "ComputeShaderKernel",
+                   "Name": "data",
+                   "ByteSize": -1,
+                   "MetaFlag": 32768,
+                   "TypeFlags": 0,
+                   "Version": 2,
+                   "Level": 9,
+                   "SubNodes": [
+                    {
+                     "TypeName": "vector",
+                     "Name": "cbVariantIndices",
+                     "ByteSize": -1,
+                     "MetaFlag": 32768,
+                     "TypeFlags": 0,
+                     "Version": 1,
+                     "Level": 10,
+                     "SubNodes": [
+                      {
+                       "TypeName": "Array",
+                       "Name": "Array",
+                       "ByteSize": -1,
+                       "MetaFlag": 16384,
+                       "TypeFlags": 1,
+                       "Version": 1,
+                       "Level": 11,
+                       "SubNodes": [
+                        {
+                         "TypeName": "int",
+                         "Name": "size",
+                         "ByteSize": 4,
+                         "MetaFlag": 0,
+                         "TypeFlags": 0,
+                         "Version": 1,
+                         "Level": 12,
+                         "SubNodes": []
+                        },
+                        {
+                         "TypeName": "unsigned int",
+                         "Name": "data",
+                         "ByteSize": 4,
+                         "MetaFlag": 0,
+                         "TypeFlags": 0,
+                         "Version": 1,
+                         "Level": 12,
+                         "SubNodes": []
+                        }
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "TypeName": "vector",
+                     "Name": "cbs",
+                     "ByteSize": -1,
+                     "MetaFlag": 32768,
+                     "TypeFlags": 0,
+                     "Version": 1,
+                     "Level": 10,
+                     "SubNodes": [
+                      {
+                       "TypeName": "Array",
+                       "Name": "Array",
+                       "ByteSize": -1,
+                       "MetaFlag": 49152,
+                       "TypeFlags": 1,
+                       "Version": 1,
+                       "Level": 11,
+                       "SubNodes": [
+                        {
+                         "TypeName": "int",
+                         "Name": "size",
+                         "ByteSize": 4,
+                         "MetaFlag": 0,
+                         "TypeFlags": 0,
+                         "Version": 1,
+                         "Level": 12,
+                         "SubNodes": []
+                        },
+                        {
+                         "TypeName": "ComputeShaderResource",
+                         "Name": "data",
+                         "ByteSize": -1,
+                         "MetaFlag": 32768,
+                         "TypeFlags": 0,
+                         "Version": 1,
+                         "Level": 12,
+                         "SubNodes": [
+                          {
+                           "TypeName": "string",
+                           "Name": "name",
+                           "ByteSize": -1,
+                           "MetaFlag": 32768,
+                           "TypeFlags": 0,
+                           "Version": 1,
+                           "Level": 13,
+                           "SubNodes": [
+                            {
+                             "TypeName": "Array",
+                             "Name": "Array",
+                             "ByteSize": -1,
+                             "MetaFlag": 16385,
+                             "TypeFlags": 1,
+                             "Version": 1,
+                             "Level": 14,
+                             "SubNodes": [
+                              {
+                               "TypeName": "int",
+                               "Name": "size",
+                               "ByteSize": 4,
+                               "MetaFlag": 1,
+                               "TypeFlags": 0,
+                               "Version": 1,
+                               "Level": 15,
+                               "SubNodes": []
+                              },
+                              {
+                               "TypeName": "char",
+                               "Name": "data",
+                               "ByteSize": 1,
+                               "MetaFlag": 1,
+                               "TypeFlags": 0,
+                               "Version": 1,
+                               "Level": 15,
+                               "SubNodes": []
+                              }
+                             ]
+                            }
+                           ]
+                          },
+                          {
+                           "TypeName": "string",
+                           "Name": "generatedName",
+                           "ByteSize": -1,
+                           "MetaFlag": 32768,
+                           "TypeFlags": 0,
+                           "Version": 1,
+                           "Level": 13,
+                           "SubNodes": [
+                            {
+                             "TypeName": "Array",
+                             "Name": "Array",
+                             "ByteSize": -1,
+                             "MetaFlag": 16385,
+                             "TypeFlags": 1,
+                             "Version": 1,
+                             "Level": 14,
+                             "SubNodes": [
+                              {
+                               "TypeName": "int",
+                               "Name": "size",
+                               "ByteSize": 4,
+                               "MetaFlag": 1,
+                               "TypeFlags": 0,
+                               "Version": 1,
+                               "Level": 15,
+                               "SubNodes": []
+                              },
+                              {
+                               "TypeName": "char",
+                               "Name": "data",
+                               "ByteSize": 1,
+                               "MetaFlag": 1,
+                               "TypeFlags": 0,
+                               "Version": 1,
+                               "Level": 15,
+                               "SubNodes": []
+                              }
+                             ]
+                            }
+                           ]
+                          },
+                          {
+                           "TypeName": "int",
+                           "Name": "bindPoint",
+                           "ByteSize": 4,
+                           "MetaFlag": 0,
+                           "TypeFlags": 0,
+                           "Version": 1,
+                           "Level": 13,
+                           "SubNodes": []
+                          },
+                          {
+                           "TypeName": "int",
+                           "Name": "samplerBindPoint",
+                           "ByteSize": 4,
+                           "MetaFlag": 0,
+                           "TypeFlags": 0,
+                           "Version": 1,
+                           "Level": 13,
+                           "SubNodes": []
+                          },
+                          {
+                           "TypeName": "int",
+                           "Name": "texDimension",
+                           "ByteSize": 4,
+                           "MetaFlag": 0,
+                           "TypeFlags": 0,
+                           "Version": 1,
+                           "Level": 13,
+                           "SubNodes": []
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "TypeName": "vector",
+                     "Name": "textures",
+                     "ByteSize": -1,
+                     "MetaFlag": 32768,
+                     "TypeFlags": 0,
+                     "Version": 1,
+                     "Level": 10,
+                     "SubNodes": [
+                      {
+                       "TypeName": "Array",
+                       "Name": "Array",
+                       "ByteSize": -1,
+                       "MetaFlag": 49152,
+                       "TypeFlags": 1,
+                       "Version": 1,
+                       "Level": 11,
+                       "SubNodes": [
+                        {
+                         "TypeName": "int",
+                         "Name": "size",
+                         "ByteSize": 4,
+                         "MetaFlag": 0,
+                         "TypeFlags": 0,
+                         "Version": 1,
+                         "Level": 12,
+                         "SubNodes": []
+                        },
+                        {
+                         "TypeName": "ComputeShaderResource",
+                         "Name": "data",
+                         "ByteSize": -1,
+                         "MetaFlag": 32768,
+                         "TypeFlags": 0,
+                         "Version": 1,
+                         "Level": 12,
+                         "SubNodes": [
+                          {
+                           "TypeName": "string",
+                           "Name": "name",
+                           "ByteSize": -1,
+                           "MetaFlag": 32768,
+                           "TypeFlags": 0,
+                           "Version": 1,
+                           "Level": 13,
+                           "SubNodes": [
+                            {
+                             "TypeName": "Array",
+                             "Name": "Array",
+                             "ByteSize": -1,
+                             "MetaFlag": 16385,
+                             "TypeFlags": 1,
+                             "Version": 1,
+                             "Level": 14,
+                             "SubNodes": [
+                              {
+                               "TypeName": "int",
+                               "Name": "size",
+                               "ByteSize": 4,
+                               "MetaFlag": 1,
+                               "TypeFlags": 0,
+                               "Version": 1,
+                               "Level": 15,
+                               "SubNodes": []
+                              },
+                              {
+                               "TypeName": "char",
+                               "Name": "data",
+                               "ByteSize": 1,
+                               "MetaFlag": 1,
+                               "TypeFlags": 0,
+                               "Version": 1,
+                               "Level": 15,
+                               "SubNodes": []
+                              }
+                             ]
+                            }
+                           ]
+                          },
+                          {
+                           "TypeName": "string",
+                           "Name": "generatedName",
+                           "ByteSize": -1,
+                           "MetaFlag": 32768,
+                           "TypeFlags": 0,
+                           "Version": 1,
+                           "Level": 13,
+                           "SubNodes": [
+                            {
+                             "TypeName": "Array",
+                             "Name": "Array",
+                             "ByteSize": -1,
+                             "MetaFlag": 16385,
+                             "TypeFlags": 1,
+                             "Version": 1,
+                             "Level": 14,
+                             "SubNodes": [
+                              {
+                               "TypeName": "int",
+                               "Name": "size",
+                               "ByteSize": 4,
+                               "MetaFlag": 1,
+                               "TypeFlags": 0,
+                               "Version": 1,
+                               "Level": 15,
+                               "SubNodes": []
+                              },
+                              {
+                               "TypeName": "char",
+                               "Name": "data",
+                               "ByteSize": 1,
+                               "MetaFlag": 1,
+                               "TypeFlags": 0,
+                               "Version": 1,
+                               "Level": 15,
+                               "SubNodes": []
+                              }
+                             ]
+                            }
+                           ]
+                          },
+                          {
+                           "TypeName": "int",
+                           "Name": "bindPoint",
+                           "ByteSize": 4,
+                           "MetaFlag": 0,
+                           "TypeFlags": 0,
+                           "Version": 1,
+                           "Level": 13,
+                           "SubNodes": []
+                          },
+                          {
+                           "TypeName": "int",
+                           "Name": "samplerBindPoint",
+                           "ByteSize": 4,
+                           "MetaFlag": 0,
+                           "TypeFlags": 0,
+                           "Version": 1,
+                           "Level": 13,
+                           "SubNodes": []
+                          },
+                          {
+                           "TypeName": "int",
+                           "Name": "texDimension",
+                           "ByteSize": 4,
+                           "MetaFlag": 0,
+                           "TypeFlags": 0,
+                           "Version": 1,
+                           "Level": 13,
+                           "SubNodes": []
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "TypeName": "vector",
+                     "Name": "builtinSamplers",
+                     "ByteSize": -1,
+                     "MetaFlag": 32768,
+                     "TypeFlags": 0,
+                     "Version": 1,
+                     "Level": 10,
+                     "SubNodes": [
+                      {
+                       "TypeName": "Array",
+                       "Name": "Array",
+                       "ByteSize": -1,
+                       "MetaFlag": 16384,
+                       "TypeFlags": 1,
+                       "Version": 1,
+                       "Level": 11,
+                       "SubNodes": [
+                        {
+                         "TypeName": "int",
+                         "Name": "size",
+                         "ByteSize": 4,
+                         "MetaFlag": 0,
+                         "TypeFlags": 0,
+                         "Version": 1,
+                         "Level": 12,
+                         "SubNodes": []
+                        },
+                        {
+                         "TypeName": "ComputeShaderBuiltinSampler",
+                         "Name": "data",
+                         "ByteSize": 8,
+                         "MetaFlag": 0,
+                         "TypeFlags": 0,
+                         "Version": 1,
+                         "Level": 12,
+                         "SubNodes": [
+                          {
+                           "TypeName": "unsigned int",
+                           "Name": "sampler",
+                           "ByteSize": 4,
+                           "MetaFlag": 0,
+                           "TypeFlags": 0,
+                           "Version": 1,
+                           "Level": 13,
+                           "SubNodes": []
+                          },
+                          {
+                           "TypeName": "int",
+                           "Name": "bindPoint",
+                           "ByteSize": 4,
+                           "MetaFlag": 0,
+                           "TypeFlags": 0,
+                           "Version": 1,
+                           "Level": 13,
+                           "SubNodes": []
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "TypeName": "vector",
+                     "Name": "inBuffers",
+                     "ByteSize": -1,
+                     "MetaFlag": 32768,
+                     "TypeFlags": 0,
+                     "Version": 1,
+                     "Level": 10,
+                     "SubNodes": [
+                      {
+                       "TypeName": "Array",
+                       "Name": "Array",
+                       "ByteSize": -1,
+                       "MetaFlag": 49152,
+                       "TypeFlags": 1,
+                       "Version": 1,
+                       "Level": 11,
+                       "SubNodes": [
+                        {
+                         "TypeName": "int",
+                         "Name": "size",
+                         "ByteSize": 4,
+                         "MetaFlag": 0,
+                         "TypeFlags": 0,
+                         "Version": 1,
+                         "Level": 12,
+                         "SubNodes": []
+                        },
+                        {
+                         "TypeName": "ComputeShaderResource",
+                         "Name": "data",
+                         "ByteSize": -1,
+                         "MetaFlag": 32768,
+                         "TypeFlags": 0,
+                         "Version": 1,
+                         "Level": 12,
+                         "SubNodes": [
+                          {
+                           "TypeName": "string",
+                           "Name": "name",
+                           "ByteSize": -1,
+                           "MetaFlag": 32768,
+                           "TypeFlags": 0,
+                           "Version": 1,
+                           "Level": 13,
+                           "SubNodes": [
+                            {
+                             "TypeName": "Array",
+                             "Name": "Array",
+                             "ByteSize": -1,
+                             "MetaFlag": 16385,
+                             "TypeFlags": 1,
+                             "Version": 1,
+                             "Level": 14,
+                             "SubNodes": [
+                              {
+                               "TypeName": "int",
+                               "Name": "size",
+                               "ByteSize": 4,
+                               "MetaFlag": 1,
+                               "TypeFlags": 0,
+                               "Version": 1,
+                               "Level": 15,
+                               "SubNodes": []
+                              },
+                              {
+                               "TypeName": "char",
+                               "Name": "data",
+                               "ByteSize": 1,
+                               "MetaFlag": 1,
+                               "TypeFlags": 0,
+                               "Version": 1,
+                               "Level": 15,
+                               "SubNodes": []
+                              }
+                             ]
+                            }
+                           ]
+                          },
+                          {
+                           "TypeName": "string",
+                           "Name": "generatedName",
+                           "ByteSize": -1,
+                           "MetaFlag": 32768,
+                           "TypeFlags": 0,
+                           "Version": 1,
+                           "Level": 13,
+                           "SubNodes": [
+                            {
+                             "TypeName": "Array",
+                             "Name": "Array",
+                             "ByteSize": -1,
+                             "MetaFlag": 16385,
+                             "TypeFlags": 1,
+                             "Version": 1,
+                             "Level": 14,
+                             "SubNodes": [
+                              {
+                               "TypeName": "int",
+                               "Name": "size",
+                               "ByteSize": 4,
+                               "MetaFlag": 1,
+                               "TypeFlags": 0,
+                               "Version": 1,
+                               "Level": 15,
+                               "SubNodes": []
+                              },
+                              {
+                               "TypeName": "char",
+                               "Name": "data",
+                               "ByteSize": 1,
+                               "MetaFlag": 1,
+                               "TypeFlags": 0,
+                               "Version": 1,
+                               "Level": 15,
+                               "SubNodes": []
+                              }
+                             ]
+                            }
+                           ]
+                          },
+                          {
+                           "TypeName": "int",
+                           "Name": "bindPoint",
+                           "ByteSize": 4,
+                           "MetaFlag": 0,
+                           "TypeFlags": 0,
+                           "Version": 1,
+                           "Level": 13,
+                           "SubNodes": []
+                          },
+                          {
+                           "TypeName": "int",
+                           "Name": "samplerBindPoint",
+                           "ByteSize": 4,
+                           "MetaFlag": 0,
+                           "TypeFlags": 0,
+                           "Version": 1,
+                           "Level": 13,
+                           "SubNodes": []
+                          },
+                          {
+                           "TypeName": "int",
+                           "Name": "texDimension",
+                           "ByteSize": 4,
+                           "MetaFlag": 0,
+                           "TypeFlags": 0,
+                           "Version": 1,
+                           "Level": 13,
+                           "SubNodes": []
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "TypeName": "vector",
+                     "Name": "outBuffers",
+                     "ByteSize": -1,
+                     "MetaFlag": 32768,
+                     "TypeFlags": 0,
+                     "Version": 1,
+                     "Level": 10,
+                     "SubNodes": [
+                      {
+                       "TypeName": "Array",
+                       "Name": "Array",
+                       "ByteSize": -1,
+                       "MetaFlag": 49152,
+                       "TypeFlags": 1,
+                       "Version": 1,
+                       "Level": 11,
+                       "SubNodes": [
+                        {
+                         "TypeName": "int",
+                         "Name": "size",
+                         "ByteSize": 4,
+                         "MetaFlag": 0,
+                         "TypeFlags": 0,
+                         "Version": 1,
+                         "Level": 12,
+                         "SubNodes": []
+                        },
+                        {
+                         "TypeName": "ComputeShaderResource",
+                         "Name": "data",
+                         "ByteSize": -1,
+                         "MetaFlag": 32768,
+                         "TypeFlags": 0,
+                         "Version": 1,
+                         "Level": 12,
+                         "SubNodes": [
+                          {
+                           "TypeName": "string",
+                           "Name": "name",
+                           "ByteSize": -1,
+                           "MetaFlag": 32768,
+                           "TypeFlags": 0,
+                           "Version": 1,
+                           "Level": 13,
+                           "SubNodes": [
+                            {
+                             "TypeName": "Array",
+                             "Name": "Array",
+                             "ByteSize": -1,
+                             "MetaFlag": 16385,
+                             "TypeFlags": 1,
+                             "Version": 1,
+                             "Level": 14,
+                             "SubNodes": [
+                              {
+                               "TypeName": "int",
+                               "Name": "size",
+                               "ByteSize": 4,
+                               "MetaFlag": 1,
+                               "TypeFlags": 0,
+                               "Version": 1,
+                               "Level": 15,
+                               "SubNodes": []
+                              },
+                              {
+                               "TypeName": "char",
+                               "Name": "data",
+                               "ByteSize": 1,
+                               "MetaFlag": 1,
+                               "TypeFlags": 0,
+                               "Version": 1,
+                               "Level": 15,
+                               "SubNodes": []
+                              }
+                             ]
+                            }
+                           ]
+                          },
+                          {
+                           "TypeName": "string",
+                           "Name": "generatedName",
+                           "ByteSize": -1,
+                           "MetaFlag": 32768,
+                           "TypeFlags": 0,
+                           "Version": 1,
+                           "Level": 13,
+                           "SubNodes": [
+                            {
+                             "TypeName": "Array",
+                             "Name": "Array",
+                             "ByteSize": -1,
+                             "MetaFlag": 16385,
+                             "TypeFlags": 1,
+                             "Version": 1,
+                             "Level": 14,
+                             "SubNodes": [
+                              {
+                               "TypeName": "int",
+                               "Name": "size",
+                               "ByteSize": 4,
+                               "MetaFlag": 1,
+                               "TypeFlags": 0,
+                               "Version": 1,
+                               "Level": 15,
+                               "SubNodes": []
+                              },
+                              {
+                               "TypeName": "char",
+                               "Name": "data",
+                               "ByteSize": 1,
+                               "MetaFlag": 1,
+                               "TypeFlags": 0,
+                               "Version": 1,
+                               "Level": 15,
+                               "SubNodes": []
+                              }
+                             ]
+                            }
+                           ]
+                          },
+                          {
+                           "TypeName": "int",
+                           "Name": "bindPoint",
+                           "ByteSize": 4,
+                           "MetaFlag": 0,
+                           "TypeFlags": 0,
+                           "Version": 1,
+                           "Level": 13,
+                           "SubNodes": []
+                          },
+                          {
+                           "TypeName": "int",
+                           "Name": "samplerBindPoint",
+                           "ByteSize": 4,
+                           "MetaFlag": 0,
+                           "TypeFlags": 0,
+                           "Version": 1,
+                           "Level": 13,
+                           "SubNodes": []
+                          },
+                          {
+                           "TypeName": "int",
+                           "Name": "texDimension",
+                           "ByteSize": 4,
+                           "MetaFlag": 0,
+                           "TypeFlags": 0,
+                           "Version": 1,
+                           "Level": 13,
+                           "SubNodes": []
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "TypeName": "vector",
+                     "Name": "code",
+                     "ByteSize": -1,
+                     "MetaFlag": 32769,
+                     "TypeFlags": 0,
+                     "Version": 1,
+                     "Level": 10,
+                     "SubNodes": [
+                      {
+                       "TypeName": "Array",
+                       "Name": "Array",
+                       "ByteSize": -1,
+                       "MetaFlag": 16385,
+                       "TypeFlags": 1,
+                       "Version": 1,
+                       "Level": 11,
+                       "SubNodes": [
+                        {
+                         "TypeName": "int",
+                         "Name": "size",
+                         "ByteSize": 4,
+                         "MetaFlag": 1,
+                         "TypeFlags": 0,
+                         "Version": 1,
+                         "Level": 12,
+                         "SubNodes": []
+                        },
+                        {
+                         "TypeName": "UInt8",
+                         "Name": "data",
+                         "ByteSize": 1,
+                         "MetaFlag": 1,
+                         "TypeFlags": 0,
+                         "Version": 1,
+                         "Level": 12,
+                         "SubNodes": []
+                        }
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "TypeName": "staticvector",
+                     "Name": "threadGroupSize",
+                     "ByteSize": -1,
+                     "MetaFlag": 0,
+                     "TypeFlags": 0,
+                     "Version": 1,
+                     "Level": 10,
+                     "SubNodes": [
+                      {
+                       "TypeName": "Array",
+                       "Name": "Array",
+                       "ByteSize": -1,
+                       "MetaFlag": 0,
+                       "TypeFlags": 1,
+                       "Version": 1,
+                       "Level": 11,
+                       "SubNodes": [
+                        {
+                         "TypeName": "int",
+                         "Name": "size",
+                         "ByteSize": 4,
+                         "MetaFlag": 0,
+                         "TypeFlags": 0,
+                         "Version": 1,
+                         "Level": 12,
+                         "SubNodes": []
+                        },
+                        {
+                         "TypeName": "unsigned int",
+                         "Name": "data",
+                         "ByteSize": 4,
+                         "MetaFlag": 0,
+                         "TypeFlags": 0,
+                         "Version": 1,
+                         "Level": 12,
+                         "SubNodes": []
+                        }
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "TypeName": "SInt64",
+                     "Name": "requirements",
+                     "ByteSize": 8,
+                     "MetaFlag": 0,
+                     "TypeFlags": 0,
+                     "Version": 1,
+                     "Level": 10,
+                     "SubNodes": []
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "TypeName": "vector",
+               "Name": "variantIndices",
+               "ByteSize": -1,
+               "MetaFlag": 32768,
+               "TypeFlags": 0,
+               "Version": 1,
+               "Level": 7,
+               "SubNodes": [
+                {
+                 "TypeName": "Array",
+                 "Name": "Array",
+                 "ByteSize": -1,
+                 "MetaFlag": 49152,
+                 "TypeFlags": 1,
+                 "Version": 1,
+                 "Level": 8,
+                 "SubNodes": [
+                  {
+                   "TypeName": "int",
+                   "Name": "size",
+                   "ByteSize": 4,
+                   "MetaFlag": 0,
+                   "TypeFlags": 0,
+                   "Version": 1,
+                   "Level": 9,
+                   "SubNodes": []
+                  },
+                  {
+                   "TypeName": "pair",
+                   "Name": "data",
+                   "ByteSize": -1,
+                   "MetaFlag": 32768,
+                   "TypeFlags": 0,
+                   "Version": 1,
+                   "Level": 9,
+                   "SubNodes": [
+                    {
+                     "TypeName": "string",
+                     "Name": "first",
+                     "ByteSize": -1,
+                     "MetaFlag": 32768,
+                     "TypeFlags": 0,
+                     "Version": 1,
+                     "Level": 10,
+                     "SubNodes": [
+                      {
+                       "TypeName": "Array",
+                       "Name": "Array",
+                       "ByteSize": -1,
+                       "MetaFlag": 16385,
+                       "TypeFlags": 1,
+                       "Version": 1,
+                       "Level": 11,
+                       "SubNodes": [
+                        {
+                         "TypeName": "int",
+                         "Name": "size",
+                         "ByteSize": 4,
+                         "MetaFlag": 1,
+                         "TypeFlags": 0,
+                         "Version": 1,
+                         "Level": 12,
+                         "SubNodes": []
+                        },
+                        {
+                         "TypeName": "char",
+                         "Name": "data",
+                         "ByteSize": 1,
+                         "MetaFlag": 1,
+                         "TypeFlags": 0,
+                         "Version": 1,
+                         "Level": 12,
+                         "SubNodes": []
+                        }
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "TypeName": "unsigned int",
+                     "Name": "second",
+                     "ByteSize": 4,
+                     "MetaFlag": 0,
+                     "TypeFlags": 0,
+                     "Version": 1,
+                     "Level": 10,
+                     "SubNodes": []
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "TypeName": "vector",
+               "Name": "globalKeywords",
+               "ByteSize": -1,
+               "MetaFlag": 32768,
+               "TypeFlags": 0,
+               "Version": 1,
+               "Level": 7,
+               "SubNodes": [
+                {
+                 "TypeName": "Array",
+                 "Name": "Array",
+                 "ByteSize": -1,
+                 "MetaFlag": 49152,
+                 "TypeFlags": 1,
+                 "Version": 1,
+                 "Level": 8,
+                 "SubNodes": [
+                  {
+                   "TypeName": "int",
+                   "Name": "size",
+                   "ByteSize": 4,
+                   "MetaFlag": 0,
+                   "TypeFlags": 0,
+                   "Version": 1,
+                   "Level": 9,
+                   "SubNodes": []
+                  },
+                  {
+                   "TypeName": "string",
+                   "Name": "data",
+                   "ByteSize": -1,
+                   "MetaFlag": 32768,
+                   "TypeFlags": 0,
+                   "Version": 1,
+                   "Level": 9,
+                   "SubNodes": [
+                    {
+                     "TypeName": "Array",
+                     "Name": "Array",
+                     "ByteSize": -1,
+                     "MetaFlag": 16385,
+                     "TypeFlags": 1,
+                     "Version": 1,
+                     "Level": 10,
+                     "SubNodes": [
+                      {
+                       "TypeName": "int",
+                       "Name": "size",
+                       "ByteSize": 4,
+                       "MetaFlag": 1,
+                       "TypeFlags": 0,
+                       "Version": 1,
+                       "Level": 11,
+                       "SubNodes": []
+                      },
+                      {
+                       "TypeName": "char",
+                       "Name": "data",
+                       "ByteSize": 1,
+                       "MetaFlag": 1,
+                       "TypeFlags": 0,
+                       "Version": 1,
+                       "Level": 11,
+                       "SubNodes": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "TypeName": "vector",
+               "Name": "localKeywords",
+               "ByteSize": -1,
+               "MetaFlag": 32768,
+               "TypeFlags": 0,
+               "Version": 1,
+               "Level": 7,
+               "SubNodes": [
+                {
+                 "TypeName": "Array",
+                 "Name": "Array",
+                 "ByteSize": -1,
+                 "MetaFlag": 49152,
+                 "TypeFlags": 1,
+                 "Version": 1,
+                 "Level": 8,
+                 "SubNodes": [
+                  {
+                   "TypeName": "int",
+                   "Name": "size",
+                   "ByteSize": 4,
+                   "MetaFlag": 0,
+                   "TypeFlags": 0,
+                   "Version": 1,
+                   "Level": 9,
+                   "SubNodes": []
+                  },
+                  {
+                   "TypeName": "string",
+                   "Name": "data",
+                   "ByteSize": -1,
+                   "MetaFlag": 32768,
+                   "TypeFlags": 0,
+                   "Version": 1,
+                   "Level": 9,
+                   "SubNodes": [
+                    {
+                     "TypeName": "Array",
+                     "Name": "Array",
+                     "ByteSize": -1,
+                     "MetaFlag": 16385,
+                     "TypeFlags": 1,
+                     "Version": 1,
+                     "Level": 10,
+                     "SubNodes": [
+                      {
+                       "TypeName": "int",
+                       "Name": "size",
+                       "ByteSize": 4,
+                       "MetaFlag": 1,
+                       "TypeFlags": 0,
+                       "Version": 1,
+                       "Level": 11,
+                       "SubNodes": []
+                      },
+                      {
+                       "TypeName": "char",
+                       "Name": "data",
+                       "ByteSize": 1,
+                       "MetaFlag": 1,
+                       "TypeFlags": 0,
+                       "Version": 1,
+                       "Level": 11,
+                       "SubNodes": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "TypeName": "vector",
+               "Name": "dynamicKeywords",
+               "ByteSize": -1,
+               "MetaFlag": 32768,
+               "TypeFlags": 0,
+               "Version": 1,
+               "Level": 7,
+               "SubNodes": [
+                {
+                 "TypeName": "Array",
+                 "Name": "Array",
+                 "ByteSize": -1,
+                 "MetaFlag": 49152,
+                 "TypeFlags": 1,
+                 "Version": 1,
+                 "Level": 8,
+                 "SubNodes": [
+                  {
+                   "TypeName": "int",
+                   "Name": "size",
+                   "ByteSize": 4,
+                   "MetaFlag": 0,
+                   "TypeFlags": 0,
+                   "Version": 1,
+                   "Level": 9,
+                   "SubNodes": []
+                  },
+                  {
+                   "TypeName": "string",
+                   "Name": "data",
+                   "ByteSize": -1,
+                   "MetaFlag": 32768,
+                   "TypeFlags": 0,
+                   "Version": 1,
+                   "Level": 9,
+                   "SubNodes": [
+                    {
+                     "TypeName": "Array",
+                     "Name": "Array",
+                     "ByteSize": -1,
+                     "MetaFlag": 16385,
+                     "TypeFlags": 1,
+                     "Version": 1,
+                     "Level": 10,
+                     "SubNodes": [
+                      {
+                       "TypeName": "int",
+                       "Name": "size",
+                       "ByteSize": 4,
+                       "MetaFlag": 1,
+                       "TypeFlags": 0,
+                       "Version": 1,
+                       "Level": 11,
+                       "SubNodes": []
+                      },
+                      {
+                       "TypeName": "char",
+                       "Name": "data",
+                       "ByteSize": 1,
+                       "MetaFlag": 1,
+                       "TypeFlags": 0,
+                       "Version": 1,
+                       "Level": 11,
+                       "SubNodes": []
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "TypeName": "vector",
+         "Name": "constantBuffers",
+         "ByteSize": -1,
+         "MetaFlag": 32768,
+         "TypeFlags": 0,
+         "Version": 1,
+         "Level": 4,
+         "SubNodes": [
+          {
+           "TypeName": "Array",
+           "Name": "Array",
+           "ByteSize": -1,
+           "MetaFlag": 49152,
+           "TypeFlags": 1,
+           "Version": 1,
+           "Level": 5,
+           "SubNodes": [
+            {
+             "TypeName": "int",
+             "Name": "size",
+             "ByteSize": 4,
+             "MetaFlag": 0,
+             "TypeFlags": 0,
+             "Version": 1,
+             "Level": 6,
+             "SubNodes": []
+            },
+            {
+             "TypeName": "ComputeShaderCB",
+             "Name": "data",
+             "ByteSize": -1,
+             "MetaFlag": 32768,
+             "TypeFlags": 0,
+             "Version": 1,
+             "Level": 6,
+             "SubNodes": [
+              {
+               "TypeName": "string",
+               "Name": "name",
+               "ByteSize": -1,
+               "MetaFlag": 32768,
+               "TypeFlags": 0,
+               "Version": 1,
+               "Level": 7,
+               "SubNodes": [
+                {
+                 "TypeName": "Array",
+                 "Name": "Array",
+                 "ByteSize": -1,
+                 "MetaFlag": 16385,
+                 "TypeFlags": 1,
+                 "Version": 1,
+                 "Level": 8,
+                 "SubNodes": [
+                  {
+                   "TypeName": "int",
+                   "Name": "size",
+                   "ByteSize": 4,
+                   "MetaFlag": 1,
+                   "TypeFlags": 0,
+                   "Version": 1,
+                   "Level": 9,
+                   "SubNodes": []
+                  },
+                  {
+                   "TypeName": "char",
+                   "Name": "data",
+                   "ByteSize": 1,
+                   "MetaFlag": 1,
+                   "TypeFlags": 0,
+                   "Version": 1,
+                   "Level": 9,
+                   "SubNodes": []
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "TypeName": "int",
+               "Name": "byteSize",
+               "ByteSize": 4,
+               "MetaFlag": 0,
+               "TypeFlags": 0,
+               "Version": 1,
+               "Level": 7,
+               "SubNodes": []
+              },
+              {
+               "TypeName": "vector",
+               "Name": "params",
+               "ByteSize": -1,
+               "MetaFlag": 32768,
+               "TypeFlags": 0,
+               "Version": 1,
+               "Level": 7,
+               "SubNodes": [
+                {
+                 "TypeName": "Array",
+                 "Name": "Array",
+                 "ByteSize": -1,
+                 "MetaFlag": 49152,
+                 "TypeFlags": 1,
+                 "Version": 1,
+                 "Level": 8,
+                 "SubNodes": [
+                  {
+                   "TypeName": "int",
+                   "Name": "size",
+                   "ByteSize": 4,
+                   "MetaFlag": 0,
+                   "TypeFlags": 0,
+                   "Version": 1,
+                   "Level": 9,
+                   "SubNodes": []
+                  },
+                  {
+                   "TypeName": "ComputeShaderParam",
+                   "Name": "data",
+                   "ByteSize": -1,
+                   "MetaFlag": 32768,
+                   "TypeFlags": 0,
+                   "Version": 1,
+                   "Level": 9,
+                   "SubNodes": [
+                    {
+                     "TypeName": "string",
+                     "Name": "name",
+                     "ByteSize": -1,
+                     "MetaFlag": 32768,
+                     "TypeFlags": 0,
+                     "Version": 1,
+                     "Level": 10,
+                     "SubNodes": [
+                      {
+                       "TypeName": "Array",
+                       "Name": "Array",
+                       "ByteSize": -1,
+                       "MetaFlag": 16385,
+                       "TypeFlags": 1,
+                       "Version": 1,
+                       "Level": 11,
+                       "SubNodes": [
+                        {
+                         "TypeName": "int",
+                         "Name": "size",
+                         "ByteSize": 4,
+                         "MetaFlag": 1,
+                         "TypeFlags": 0,
+                         "Version": 1,
+                         "Level": 12,
+                         "SubNodes": []
+                        },
+                        {
+                         "TypeName": "char",
+                         "Name": "data",
+                         "ByteSize": 1,
+                         "MetaFlag": 1,
+                         "TypeFlags": 0,
+                         "Version": 1,
+                         "Level": 12,
+                         "SubNodes": []
+                        }
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "TypeName": "int",
+                     "Name": "type",
+                     "ByteSize": 4,
+                     "MetaFlag": 0,
+                     "TypeFlags": 0,
+                     "Version": 1,
+                     "Level": 10,
+                     "SubNodes": []
+                    },
+                    {
+                     "TypeName": "unsigned int",
+                     "Name": "offset",
+                     "ByteSize": 4,
+                     "MetaFlag": 0,
+                     "TypeFlags": 0,
+                     "Version": 1,
+                     "Level": 10,
+                     "SubNodes": []
+                    },
+                    {
+                     "TypeName": "unsigned int",
+                     "Name": "arraySize",
+                     "ByteSize": 4,
+                     "MetaFlag": 0,
+                     "TypeFlags": 0,
+                     "Version": 1,
+                     "Level": 10,
+                     "SubNodes": []
+                    },
+                    {
+                     "TypeName": "unsigned int",
+                     "Name": "rowCount",
+                     "ByteSize": 4,
+                     "MetaFlag": 0,
+                     "TypeFlags": 0,
+                     "Version": 1,
+                     "Level": 10,
+                     "SubNodes": []
+                    },
+                    {
+                     "TypeName": "unsigned int",
+                     "Name": "colCount",
+                     "ByteSize": 4,
+                     "MetaFlag": 0,
+                     "TypeFlags": 0,
+                     "Version": 1,
+                     "Level": 10,
+                     "SubNodes": []
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "TypeName": "bool",
+         "Name": "resourcesResolved",
+         "ByteSize": 1,
+         "MetaFlag": 16384,
+         "TypeFlags": 0,
+         "Version": 1,
+         "Level": 4,
+         "SubNodes": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

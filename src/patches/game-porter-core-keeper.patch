@@ -1,0 +1,177 @@
+diff --git a/converter/gameport/fixups.py b/converter/gameport/fixups.py
+index 1c5e992..fca4502 100644
+--- a/converter/gameport/fixups.py
++++ b/converter/gameport/fixups.py
+@@ -24,7 +24,78 @@ def fix(src):
+     src = re.sub(r"(struct Mtl_VertexOut\n\{.*?)\[\[ position \]\]", r"\1[[ position, invariant ]]", src, count=1, flags=re.S)
+     src = re.sub(r"^(\s*u_xlatu16_\d+(?:\.[xyzw]+)?\s*=\s*)uint([234])\(", r"\1ushort\2(", src, flags=re.M)
+     src = re.sub(r"^(\s*u_xlati16_\d+(?:\.[xyzw]+)?\s*=\s*)int([234])\(", r"\1short\2(", src, flags=re.M)
+-    return src
++    return widen_fragment_outputs(src)
++
++
++_FRAG_OUT_STRUCT = re.compile(r"struct Mtl_FragmentOut\n\{\n(.*?)\n\};\n", re.S)
++_COLOR_MEMBER = re.compile(r"^(\s*)(float|half|int|uint|short|ushort)([23]?) (\w+) \[\[ color\((.*?)\) \]\];$")
++
++
++def widen_fragment_outputs(src):
++    """Metal rejects a pipeline whose fragment colour output has fewer components than the attachment format
++    ("fragment shader color output does not have enough components for the pixel format"); D3D11 allows it.
++    The shader body keeps its narrow output struct; a wrapper pads missing rgb with 0 and alpha with 1.
++    (The approach follows grovebit/Schedule-I-macport, MIT.)"""
++    m = _FRAG_OUT_STRUCT.search(src)
++    if not m or "Mtl_FragmentOut output;" not in src:
++        return src
++    members = m.group(1).split("\n")
++    narrow = {}
++    for line in members:
++        cm = _COLOR_MEMBER.match(line)
++        if cm:  # float4 never matches (the pattern allows no digit 4), so any match is narrower than 4 components
++            narrow[cm.group(4)] = (cm.group(2), int(cm.group(3) or 1))
++    if not narrow:
++        return src
++    inner = "struct Mtl_FragmentOut_Narrow\n{\n" + "\n".join(re.sub(r" \[\[.*?\]\];$", ";", l) for l in members) + "\n};\n"
++    wide = []
++    for line in members:
++        cm = _COLOR_MEMBER.match(line)
++        wide.append(f"{cm.group(1)}{cm.group(2)}4 {cm.group(4)} [[ color({cm.group(5)}) ]];" if cm else line)
++    conv = ["static inline Mtl_FragmentOut mtl_widen_output(thread const Mtl_FragmentOut_Narrow &o)", "{",
++            "    Mtl_FragmentOut r;"]
++    for line in members:
++        if not line.strip():
++            continue
++        name = line.split("[[")[0].split()[-1].rstrip(";")
++        if name in narrow:
++            t, n = narrow[name]
++            conv.append(f"    r.{name} = {t}4(o.{name}, {ZERO_FILL[n]});")
++        else:
++            conv.append(f"    r.{name} = o.{name};")
++    conv += ["    return r;", "}", ""]
++    out = src[:m.start()] + inner + "\n" + "struct Mtl_FragmentOut\n{\n" + "\n".join(wide) + "\n};\n\n" + "\n".join(conv) + src[m.end():]
++    out = out.replace("Mtl_FragmentOut output;", "Mtl_FragmentOut_Narrow output;")
++    return out.replace("return output;", "return mtl_widen_output(output);")
++
++
++# PugRP/Deferred draws its lighting quad into several kinds of render targets. Passes 0 and 1 write SV_Depth. D3D11
++# ignores that write when the target has no depth buffer; Metal refuses to create the pipeline ("depthAttachmentPixelFormat
++# is not valid and shader writes to depth"), so the draw is skipped. The depth-less draws are (the passes affected):
++#   pass 1                        volumetric light slices (colour-only targets)
++#   pass 0 + INDIRECT_INPUT       the indirect-light radiance bake (colour-only target)
++# The main lighting draw (pass 0 without INDIRECT_INPUT) and planar reflections have a depth buffer and MUST keep the write:
++# the pass restores scene depth for the point/spot light volumes (ZTest Greater) and the forward passes. Stripping it there
++# leaves ZWrite On with the quad's own depth and destroys the depth buffer.
++def strips_depth_output(shader, pass_index, keywords):
++    if shader != "PugRP/Deferred":
++        return False
++    return pass_index == 1 or (pass_index == 0 and "INDIRECT_INPUT" in keywords)
++
++
++_DEPTH_LINES = re.compile(r"^[ \t]*(?:float mtl_Depth(?: \[\[ depth\(\w+\) \]\])?;|output\.mtl_Depth = .*;|"
++                          r"r\.mtl_Depth = o\.mtl_Depth;)\n", re.M)
++
++
++def strip_depth_output(src):
++    """Removes the fragment depth output (member, assignment, widening copy); fails loudly if any use remains."""
++    out = _DEPTH_LINES.sub("", src)
++    if "mtl_Depth" in out:
++        raise ValueError("unexpected depth output pattern; cannot strip")
++    return out
++
++
++ZERO_FILL = {1: "0, 0, 1", 2: "0, 1", 3: "1"}  # missing components: rgb 0, alpha 1
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/converter/gameport/shader_model.py b/converter/gameport/shader_model.py
+index da32ee0..9bdaacc 100644
+--- a/converter/gameport/shader_model.py
++++ b/converter/gameport/shader_model.py
+@@ -41,7 +41,9 @@ class Shader:
+             raw = segs[0]
+             (count,) = struct.unpack_from("<I", raw, 0)
+             ents = [struct.unpack_from("<III", raw, 4 + 12 * i) for i in range(count)]
+-            self.entries[plat] = [raw[e[0]:e[0] + e[1]] for e in ents]
++            # Each entry is (offset, length, segment): big shaders are split over several compressed segments
++            # (Unity's shader chunking); the header lives in segment 0 but entries may be in any segment.
++            self.entries[plat] = [segs[e[2] if e[2] < len(segs) else 0][e[0]:e[0] + e[1]] for e in ents]
+ 
+     def programs(self):
+         kw = self.pf.get("m_KeywordNames", [])  # 2020.3 keeps keyword names in each pass's m_NameIndices
+diff --git a/converter/gameport/shaders.py b/converter/gameport/shaders.py
+index 9796a83..aa49c5e 100644
+--- a/converter/gameport/shaders.py
++++ b/converter/gameport/shaders.py
+@@ -10,6 +10,7 @@ import os
+ import struct
+ import tempfile
+ 
++from . import fixups
+ from .lz4 import lz4_block, lz4_literals
+ from .metal import CHANNEL_SEMANTIC, MetalError, metal_param_record, metal_program_entry
+ from .shader_model import STAGES, Shader, gpu_platform
+@@ -85,7 +86,7 @@ def convert_programs_2020(sh, prog, stage, si, pi, names, metal_entries, dropped
+ 
+ def convert_shader(obj, hlslcc, tmp, report, sink=None):
+     sh = Shader(obj)
+-    if sh.platforms != [4]:
++    if 4 not in sh.platforms:  # Core Keeper ships D3D11 + D3D12 (4, 18); translate the D3D11 blobs
+         report.append({"shader": sh.name, "result": "skipped", "platforms": sh.platforms})
+         return None
+     d3d_entries = sh.entries[4]
+@@ -94,6 +95,7 @@ def convert_shader(obj, hlslcc, tmp, report, sink=None):
+     pf = new["m_ParsedForm"]
+     params_by_index = {}  # D3D param index -> Metal record (when all sharers agree)
+     extra = []            # records that had to be split off
++    split_blobs = {}      # (original blob index, variant) -> index of the split-off program entry
+     dropped = []
+     for si, sub in enumerate(pf["m_SubShaders"]):
+         for pi, ps in enumerate(sub["m_Passes"]):
+@@ -121,13 +123,25 @@ def convert_shader(obj, hlslcc, tmp, report, sink=None):
+                         kw = [pf["m_KeywordNames"][i] for i in sp["m_KeywordIndices"]]
+                         try:
+                             msl, spec = translate_program(sh, pr, hlslcc, tmp)
++                            strip = stage == "progFragment" and fixups.strips_depth_output(sh.name, pi, kw)
++                            if strip:
++                                msl = fixups.strip_depth_output(msl)
+                             record = metal_param_record(msl, spec, stage)
+                             entry = metal_program_entry(d3d_entries[sp["m_BlobIndex"]], msl, sp["m_GpuProgramType"], stage)
+                         except (TranslateError, MetalError) as exc:
+                             dropped.append({"subshader": si, "pass": pi, "stage": stage, "keywords": kw,
+                                             **why(exc)})
+                             continue
+-                        metal_entries[sp["m_BlobIndex"]] = entry
++                        blob_index = sp["m_BlobIndex"]
++                        if strip:
++                            # Identical programs share one blob (PugRP/Deferred passes 0 and 1 do), so the depth-less
++                            # variant gets its own entry instead of overwriting the one the other passes still use.
++                            if (blob_index, "nodepth") not in split_blobs:
++                                split_blobs[(blob_index, "nodepth")] = len(d3d_entries) + len(extra)
++                                extra.append(entry)
++                            blob_index = split_blobs[(blob_index, "nodepth")]
++                        else:
++                            metal_entries[blob_index] = entry
+                         kept.append((msl, {"shader": sh.name, "subshader": si, "pass": pi, "stage": stage,
+                                            "keywords": kw}))
+                         if params_by_index.setdefault(param_index, record) == record:
+@@ -135,7 +149,7 @@ def convert_shader(obj, hlslcc, tmp, report, sink=None):
+                         else:
+                             idx = len(d3d_entries) + len(extra)
+                             extra.append(record)
+-                        sp = dict(sp, m_GpuProgramType=23 if stage == "progVertex" else 24)
++                        sp = dict(sp, m_GpuProgramType=23 if stage == "progVertex" else 24, m_BlobIndex=blob_index)
+                         keep_s.append(sp)
+                         keep_p.append(idx)
+                     new_subs.append(keep_s)
+diff --git a/converter/gameport/translate.py b/converter/gameport/translate.py
+index 556a497..7c631cc 100644
+--- a/converter/gameport/translate.py
++++ b/converter/gameport/translate.py
+@@ -190,7 +190,7 @@ def structured_strides(dxbc):
+         out, i = {}, 2
+         while i < len(toks):
+             op, length = toks[i] & 0x7FF, (toks[i] >> 24) & 0x7F
+-            if op == 0x23:  # customdata: the length is in the next token
++            if op == 0x35:  # customdata: the length is in the next token
+                 length = toks[i + 1]
+             if op == 162:  # dcl_resource_structured tN, stride: operand token, register, stride
+                 out[toks[i + 2]] = toks[i + 3]
