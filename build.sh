@@ -5,8 +5,7 @@
 #   ./build.sh               build build/Core Keeper.app (audit, source, unity, shaders, finish)
 #   ./build.sh install       copy the app to /Applications
 #   ./build.sh run [args]    start the game with a log in work/Player.log (Steam running; -safemode for no mods)
-#   ./build.sh steam-setup   make Steam's Play button start the port (changes Steam, see README); steam-undo
-#   ./build.sh package       create a DMG        ./build.sh clean     remove the build, keep the downloads
+#   ./build.sh clean         remove the build, keep the downloads
 #   Single stages: audit source unity tools shaders finish
 #
 # Environment (may also be set in a .env file next to this script):
@@ -24,7 +23,6 @@ CACHE="$WORK/cache"
 BUILD="$ROOT/build"
 APP="$BUILD/Core Keeper.app"
 INSTALLED="${INSTALL_DIR:-/Applications}/Core Keeper.app"
-DMG="$ROOT/CoreKeeper-macOS-arm64.dmg"
 APPID=1621690
 BUNDLE_ID="${BUNDLE_ID:-local.corekeeper.macport}"
 STATE="$WORK/state.env"   # values detected by earlier stages
@@ -84,7 +82,7 @@ stage_audit() {
   [[ "$(uname -m)" == arm64 ]] || die "Apple Silicon (arm64) host required, got $(uname -m)"
   xcode-select -p >/dev/null 2>&1 || die "Apple's Command Line Tools are missing: xcode-select --install"
   local missing=0 t
-  for t in git curl jq tar hdiutil file lipo otool install_name_tool codesign xattr clang swiftc pkgutil plutil sips iconutil strings shasum; do
+  for t in git curl jq tar file lipo otool install_name_tool codesign clang swiftc pkgutil plutil sips iconutil strings shasum; do
     command -v "$t" >/dev/null || { warn "missing tool: $t"; missing=1; }
   done
   have_dotnet || { warn ".NET SDK 10+ missing"; missing=1; }
@@ -331,7 +329,6 @@ stage_finish() {
   else
     warn "could not extract the game's icon; the app keeps the generic one"
   fi
-  cp "$ROOT/tools/steam-launch.sh" "$contents/Resources/steam-launch.sh"; chmod +x "$contents/Resources/steam-launch.sh"
   # The launch window is the app's main executable: play with or without mods, then it replaces itself with the game.
   log "Compiling the launch window"
   swiftc -O -swift-version 5 -target arm64-apple-macos11.0 -o "$contents/MacOS/Core Keeper Launcher" \
@@ -350,7 +347,7 @@ stage_finish() {
   log "Assembled"
 }
 
-# ---------------------------------------------------------------- install, run, Steam
+# ---------------------------------------------------------------- install, run
 stage_install() {
   [[ -d "$APP" ]] || die "build the app first (./build.sh)"
   pgrep -qf "Core Keeper.app/Contents/MacOS/Core Keeper" && die "Core Keeper is running; quit it first"
@@ -367,58 +364,6 @@ stage_run() {
   cd "$APP/Contents/MacOS" && SteamAppId=$APPID SteamGameId=$APPID exec ./"Core Keeper" -logfile "$WORK/Player.log" "$@"
 }
 
-# Mac Steam offers Play for a Windows-only game only when it runs in Windows mode, set by one line in steam_dev.cfg.
-STEAM_CFG="$HOME/Library/Application Support/Steam/Steam.AppBundle/Steam/Contents/MacOS/steam_dev.cfg"
-STEAM_LINE="@sSteamCmdForcePlatformType windows"
-stage_steam_setup() {
-  [[ -d "$INSTALLED" ]] || die "install the app first (./build.sh install)"
-  [[ -d "$(dirname "$STEAM_CFG")" ]] || die "Steam's application folder not found"
-  cat <<WARN
-This switches the whole Steam client to Windows mode, not only Core Keeper:
-  - your library offers the Windows versions of games; Mac versions of other games are no longer kept up to date
-  - Steam may not update itself while the line is there
-  - undo at any time with ./build.sh steam-undo
-WARN
-  if [[ "${1:-}" != --yes ]]; then
-    local answer; read -r -p "Continue? [y/N] " answer; [[ "$answer" == [yY] ]] || die "nothing changed"
-  fi
-  # a last line without a newline would swallow ours
-  [[ ! -s "$STEAM_CFG" || -z "$(tail -c1 "$STEAM_CFG")" ]] || echo >> "$STEAM_CFG"
-  grep -qxF "$STEAM_LINE" "$STEAM_CFG" 2>/dev/null || printf '%s\n' "$STEAM_LINE" >> "$STEAM_CFG"
-  cat <<NEXT
-
-Now:
-  1. Quit Steam completely and start it again.
-  2. Install Core Keeper from your library (this downloads the Windows files; the port does not use them).
-  3. Core Keeper > Properties > General > Launch Options, paste exactly:
-
-     "$INSTALLED/Contents/Resources/steam-launch.sh" %command%
-
-  4. Press Play.
-NEXT
-}
-
-stage_steam_undo() {
-  if [[ -f "$STEAM_CFG" ]]; then
-    grep -vxF "$STEAM_LINE" "$STEAM_CFG" > "$STEAM_CFG.tmp" || true
-    if [[ -s "$STEAM_CFG.tmp" ]]; then mv "$STEAM_CFG.tmp" "$STEAM_CFG"; else rm -f "$STEAM_CFG" "$STEAM_CFG.tmp"; fi
-  fi
-  log "Steam is back to Mac mode. Restart it, and clear Core Keeper's launch options."
-}
-
-# ---------------------------------------------------------------- package
-stage_package() {
-  [[ -d "$APP" ]] || die "build the app first"
-  log "Signing (ad-hoc) and creating DMG"
-  xattr -cr "$APP"
-  codesign --force --deep --sign - "$APP"
-  codesign --verify --deep --strict "$APP"
-  local stage="$BUILD/dmg"; rm -rf "$stage" "$DMG"; mkdir -p "$stage"
-  cp -R "$APP" "$stage/"; ln -s /Applications "$stage/Applications"
-  hdiutil create -volname "Core Keeper" -srcfolder "$stage" -ov -format UDZO "$DMG" >/dev/null
-  log "Created $DMG"
-}
-
 stage="${1:-all}"; [[ $# -gt 0 ]] && shift
 case "$stage" in
   deps)        stage_deps ;;
@@ -430,11 +375,8 @@ case "$stage" in
   finish)      stage_finish ;;
   install)     stage_install ;;
   run)         stage_run "$@" ;;
-  steam-setup) stage_steam_setup "$@" ;;
-  steam-undo)  stage_steam_undo ;;
-  package)     stage_package ;;
-  clean)       rm -rf "$BUILD" "$DMG" "$WORK/converted" ;;
+  clean)       rm -rf "$BUILD" "$WORK/converted" ;;
   all)         stage_audit; PLATFORM=linux stage_source; PLATFORM=windows stage_source; stage_unity
                stage_shaders; stage_finish; log "Done. Next: ./build.sh install" ;;
-  *) die "unknown command '$stage' (deps|all|install|run|steam-setup|steam-undo|package|clean|audit|source|unity|tools|shaders|finish)" ;;
+  *) die "unknown command '$stage' (deps|all|install|run|clean|audit|source|unity|tools|shaders|finish)" ;;
 esac

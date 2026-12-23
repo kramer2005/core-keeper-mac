@@ -79,7 +79,7 @@ about.
 deleted by you, and deletes them from Steam Cloud. Quit the game and Steam, then run
 `defaults delete local.corekeeper.macport` **before** moving the folder away.
 
-Cloud saves behave differently when Steam did not launch the game. `tools/cloud.sh` helps:
+Steam does not launch this app itself, so cloud saves behave differently. `tools/cloud.sh` helps:
 
 | Command | What it does |
 |---|---|
@@ -149,9 +149,8 @@ little, so the graphics chip is what runs out. Whether the converted shaders cou
 | `shaders` | game-porter (plus `src/patches/`) converts data and DirectX shaders to Metal |
 | `finish` | `tools/managed-patch` adapts the game's code, the Windows graphics threading setting is removed from `boot.config`, Retina rendering is turned off, `tools/compute-port` converts compute shaders, `tools/burst` compiles the game's jobs for arm64, then icon, metadata, libraries and ad-hoc signing |
 
-`finish` also adds a small helper library to the game (`tools/rp-probe`). It sets the save folder, reads the
-`MACPORT_*` switches, and closes the game if no new frame is drawn for 30 seconds (`MACPORT_NO_WATCHDOG=1` turns that
-off).
+`finish` also adds a small helper library to the game (`tools/rp-probe`). It sets the save folder and reads the
+`MACPORT_*` switches.
 
 ## License
 

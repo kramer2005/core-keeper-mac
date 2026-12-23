@@ -9,7 +9,6 @@
 !/build.sh
 !/src/**
 !/tools/exe_resources.py
-!/tools/steam-launch.sh
 !/tools/cloud.sh
 !/tools/burst/burst_aot.py
 !/tools/compute-port/compute_port.py

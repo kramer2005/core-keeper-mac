@@ -33,18 +33,16 @@ namespace MacPort
             return force ? false : original;
         }
 
-        // ---- Safety net: a GPU hang starves WindowServer and the kernel watchdog reboots the Mac after ~120 s.
-        // If no frame is started for MACPORT_WATCHDOG_SECS (default 30), log it and _exit the process first.
+        // ---- Debugging aid, off by default: with MACPORT_WATCHDOG_SECS=<n> the process logs and _exits when no frame is
+        // started for n seconds. It is no protection against a GPU hang, and a long pause would trigger it too.
         [DllImport("libc", EntryPoint = "_exit")] private static extern void _exit(int code);
         private static long s_lastTick;
         private static bool s_watchdog;
         private static void StartWatchdog()
         {
             s_watchdog = true;
-            if (Environment.GetEnvironmentVariable("MACPORT_NO_WATCHDOG") != null) return;
-            double limit = 30;
-            double.TryParse(Environment.GetEnvironmentVariable("MACPORT_WATCHDOG_SECS"), out limit);
-            if (limit <= 0) limit = 30;
+            double limit;
+            if (!double.TryParse(Environment.GetEnvironmentVariable("MACPORT_WATCHDOG_SECS"), out limit) || limit <= 0) return;
             var t = new Thread(() =>
             {
                 while (true)
@@ -54,7 +52,7 @@ namespace MacPort
                     double idle = (DateTime.UtcNow.Ticks - Interlocked.Read(ref s_lastTick)) / 1e7;
                     if (idle > limit)
                     {
-                        string msg = "MacPort WATCHDOG: no frame for " + idle.ToString("F0") + " s (frame " + s_frame + ", last compute " + s_lastCompute + "). Exiting before the system watchdog reboots the Mac.";
+                        string msg = "MacPort WATCHDOG: no frame for " + idle.ToString("F0") + " s (frame " + s_frame + ", last compute " + s_lastCompute + "). Exiting (MACPORT_WATCHDOG_SECS).";
                         try { Debug.Log(msg); Console.Error.WriteLine(msg); } catch { }
                         Thread.Sleep(300);
                         _exit(86);

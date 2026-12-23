@@ -7,7 +7,7 @@ let steamAppID = "1621690"
 let gameName = "Core Keeper"  // the game's executable, next to this one in Contents/MacOS
 
 final class Launcher: NSObject, NSApplicationDelegate {
-    // Arguments received (from Steam's launch options or `open --args`) go on to the game.
+    // Arguments received (`open --args`) go on to the game.
     private let gameArgs = Array(CommandLine.arguments.dropFirst())
     private var safeModeRequested: Bool { gameArgs.contains("-safemode") }
 
