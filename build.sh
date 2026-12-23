@@ -272,6 +272,9 @@ stage_finish() {
   local contents="$APP/Contents"
   cp "$WORK/bin/rp-probe/MacPortRpProbe.dll" "$contents/Resources/Data/Managed/MacPortRpProbe.dll"  # diagnostic helper, see tools/rp-probe
   dotnet "$WORK/bin/managed-patch/managed-patch.dll" "$contents/Resources/Data/Managed" "$GAME_DATA/Managed/Facepunch.Steamworks.Posix.dll"
+  # The data comes from the Windows build, whose boot.config asks for native graphics jobs. On Metal that showed frames
+  # half drawn (menus blinking out, black flashes). Without these lines the player uses its own render thread.
+  sed -i '' -e '/^gfx-threading-mode=/d' -e 's/^gfx-enable-gfx-jobs=.*/gfx-enable-gfx-jobs=0/' "$contents/Resources/Data/boot.config"
   # game-porter converts graphics shaders only; convert the compute shaders (water, lighting, SSAO, blurs) to Metal too
   log "Converting compute shaders to Metal"
   python3 -I "$ROOT/tools/compute-port/compute_port.py" "$contents/Resources/Data" --check --porter "$WORK/tools/game-porter" \
@@ -317,7 +320,9 @@ stage_finish() {
   plutil -replace CFBundleDevelopmentRegion -string en "$contents/Info.plist"
   plutil -replace CFBundleGetInfoString -string "Core Keeper $short, unofficial macOS build" "$contents/Info.plist"
   plutil -replace NSHumanReadableCopyright -string "Core Keeper (c) Pugstorm. Unofficial macOS build from your own copy; do not redistribute." "$contents/Info.plist"
-  plutil -replace NSHighResolutionCapable -bool true "$contents/Info.plist"
+  # No Retina backing: the game would draw every pixel of the scaled desktop (3420x2224 on a 13" MacBook Air, more than
+  # its 2560x1664 panel). Without it the game draws at the desktop's point size, a quarter of the pixels.
+  plutil -replace NSHighResolutionCapable -bool false "$contents/Info.plist"
   plutil -replace LSSupportsGameMode -bool true "$contents/Info.plist"
   plutil -replace GCSupportsGameMode -bool true "$contents/Info.plist"
   if make_icon "$contents/Resources"; then

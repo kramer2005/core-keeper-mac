@@ -21,15 +21,14 @@ namespace MacPort
 
         private static bool s_logged;
         // Called with the value of the 'volumetric light blur enabled' flag in VolumetricLightRenderFeature.ExecuteLate.
-        // On Metal the blur branch (CopyTexture 3D slice -> 2D, blur, copy back) wipes the direct light and leaves items and
-        // water black, so it is OFF by default. MACPORT_KEEP_BLUR=1 restores the original behaviour (A/B tests).
+        // The blur is on, as on Windows. MACPORT_NOBLUR=1 switches it off (A/B tests).
         public static bool BlurFlag(bool original)
         {
-            bool force = Environment.GetEnvironmentVariable("MACPORT_KEEP_BLUR") == null;
+            bool force = Environment.GetEnvironmentVariable("MACPORT_NOBLUR") != null;
             if (!s_logged && Environment.GetEnvironmentVariable("MACPORT_PROBE") != null)
             {
                 s_logged = true;
-                Debug.Log("MacPort probe: volumetric light blur flag original=" + original + (force ? " forced=false (default on Metal; MACPORT_KEEP_BLUR=1 to keep)" : ""));
+                Debug.Log("MacPort probe: volumetric light blur flag original=" + original + (force ? " forced=false (MACPORT_NOBLUR)" : ""));
             }
             return force ? false : original;
         }

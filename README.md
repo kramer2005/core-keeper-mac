@@ -67,8 +67,8 @@ Windows-only game when the whole client runs in Windows mode, so this adds `@sSt
 Steam's `steam_dev.cfg`. While it is there, Mac versions of your **other** games are not kept up to date and Steam may
 not update itself. `./build.sh steam-undo` removes it. Without changing Steam you can also use *Add a Non-Steam Game*.
 
-Mods are untested. For troubleshooting, `./build.sh run` skips the launch window and writes `work/Player.log` (add
-`-safemode` for no mods); it also needs Steam running.
+Mod support is not guaranteed (see Known issues). For troubleshooting, `./build.sh run` skips the launch window and
+writes `work/Player.log` (add `-safemode` for no mods); it also needs Steam running.
 
 ## Saves
 
@@ -91,12 +91,43 @@ Cloud saves behave differently when Steam did not launch the game. `tools/cloud.
 
 ## Known issues
 
-- **Leaving a large world can take more than a minute.** The screen stays black while the game finishes generating
-  areas, and only then saves. Wait for the title screen; quitting meanwhile loses the world's changes.
-- A menu can occasionally flash the title background for one frame.
-- A light blur is turned off, so some light edges are a little harder than on Windows.
-- Crossplay is disabled. Joining by Game ID through Steam is untested with a second player.
+- **Leaving a large world can take more than a minute.** This is expected: the game generates every remaining area
+  before it saves, and the screen stays black meanwhile. Wait for the title screen; quitting earlier loses the world's
+  changes.
+- **The frame rate falls when the Mac heats up.** Standing at a well lit spot, a MacBook Air (which has no fan) went from
+  60 fps to between 25 and 40 within two minutes: macOS raised its thermal pressure to heavy and the graphics chip was
+  fully busy. This is treated as a limit of the machine (see Measurements).
+- **Mod support is not an objective of this port.** Mods might work, but it is not guaranteed.
+- Crossplay (with players outside Steam) is disabled: its library exists only for Windows. Joining by Game ID through
+  Steam works.
 - Controllers use Unity's input (the game's own controller plugin has no Mac version) and are untested.
+
+## Measurements
+
+Taken on 2026-12-23 on a 13-inch MacBook Air (M3, 16 GB), without mods, at the same lit spot of one world. One run of
+each, so treat small differences as noise.
+
+| Test | Result |
+|---|---|
+| Light blur off / on, switching every 10 s, frame cap lifted, 3420x2146 | 30.4 / 30.6 ms per frame |
+| One minute standing, 3420x2146 (Retina) | average 40.6 fps, sliding from 60 to 24 |
+| One minute standing, 1710x1073 (Retina off) | average 35.9 fps, sliding from 60 to about 20 |
+
+So the blur is on, as on Windows. Retina rendering is off, which draws a quarter of the pixels; it did not stop the
+slide, and the picture is scaled up by macOS. To get Retina back, set `NSHighResolutionCapable` to `true` in `build.sh`
+and run `./build.sh finish` and `./build.sh install`. `MACPORT_NOBLUR=1` turns the blur off;
+`MACPORT_STATS=1` and F9 time a one-minute window.
+
+The same spot again, 1710x1073 with the blur on, while the Mac's load was logged (3 minutes standing):
+
+| Time standing | Frame rate | Graphics chip busy | Thermal pressure |
+|---|---|---|---|
+| first 40 s | 60 fps | about 90% | nominal, then moderate |
+| around 90 s | 26 fps | about 100% | heavy |
+| around 170 s | about 40 fps | about 100% | heavy |
+
+The game's busiest processor thread stayed under 60% of a core, memory pressure stayed normal and other programs used
+little, so the graphics chip is what runs out. Whether the converted shaders could be made lighter is untested.
 
 ## How it works
 
@@ -105,7 +136,7 @@ Cloud saves behave differently when Steam did not launch the game. `tools/cloud.
 | `source` | downloads the game with your account and reads its Unity version |
 | `unity` | takes the Apple Silicon player out of the matching Unity editor package |
 | `shaders` | game-porter (plus `src/patches/`) converts data and DirectX shaders to Metal |
-| `finish` | `tools/managed-patch` adapts the game's code, `tools/compute-port` converts compute shaders, `tools/burst` compiles the game's jobs for arm64, then icon, metadata, libraries and ad-hoc signing |
+| `finish` | `tools/managed-patch` adapts the game's code, the Windows graphics threading setting is removed from `boot.config`, Retina rendering is turned off, `tools/compute-port` converts compute shaders, `tools/burst` compiles the game's jobs for arm64, then icon, metadata, libraries and ad-hoc signing |
 
 ## License
 
