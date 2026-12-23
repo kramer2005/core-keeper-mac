@@ -4,7 +4,7 @@
 #   ./build.sh deps          show the dependency tree and install what is missing (Homebrew)
 #   ./build.sh               build build/Core Keeper.app (audit, source, unity, shaders, finish)
 #   ./build.sh install       copy the app to /Applications
-#   ./build.sh run [args]    start the built app with a log in work/Player.log (add -safemode for no mods)
+#   ./build.sh run [args]    start the game with a log in work/Player.log (Steam running; -safemode for no mods)
 #   ./build.sh steam-setup   make Steam's Play button start the port (changes Steam, see README); steam-undo
 #   ./build.sh package       create a DMG        ./build.sh clean     remove the build, keep the downloads
 #   Single stages: audit source unity tools shaders finish
@@ -84,7 +84,7 @@ stage_audit() {
   [[ "$(uname -m)" == arm64 ]] || die "Apple Silicon (arm64) host required, got $(uname -m)"
   xcode-select -p >/dev/null 2>&1 || die "Apple's Command Line Tools are missing: xcode-select --install"
   local missing=0 t
-  for t in git curl jq tar hdiutil file lipo otool install_name_tool codesign xattr clang pkgutil plutil sips iconutil strings shasum; do
+  for t in git curl jq tar hdiutil file lipo otool install_name_tool codesign xattr clang swiftc pkgutil plutil sips iconutil strings shasum; do
     command -v "$t" >/dev/null || { warn "missing tool: $t"; missing=1; }
   done
   have_dotnet || { warn ".NET SDK 10+ missing"; missing=1; }
@@ -327,6 +327,11 @@ stage_finish() {
     warn "could not extract the game's icon; the app keeps the generic one"
   fi
   cp "$ROOT/tools/steam-launch.sh" "$contents/Resources/steam-launch.sh"; chmod +x "$contents/Resources/steam-launch.sh"
+  # The launch window is the app's main executable: play with or without mods, then it replaces itself with the game.
+  log "Compiling the launch window"
+  swiftc -O -swift-version 5 -target arm64-apple-macos11.0 -o "$contents/MacOS/Core Keeper Launcher" \
+    "$ROOT/src/launcher/Launcher.swift" || die "the launch window failed to compile"
+  plutil -replace CFBundleExecutable -string "Core Keeper Launcher" "$contents/Info.plist"
   # Steam skips its 'launched outside Steam' restart check when the app id is in the environment
   plutil -insert LSEnvironment -json "{\"SteamAppId\":\"$APPID\",\"SteamGameId\":\"$APPID\"}" "$contents/Info.plist" 2>/dev/null || true
 
@@ -352,6 +357,7 @@ stage_install() {
 
 stage_run() {
   [[ -d "$APP" ]] || die "build the app first (./build.sh)"
+  pgrep -qf steam_osx || die "Steam is not running; start it first"
   log "Log: $WORK/Player.log"
   cd "$APP/Contents/MacOS" && SteamAppId=$APPID SteamGameId=$APPID exec ./"Core Keeper" -logfile "$WORK/Player.log" "$@"
 }

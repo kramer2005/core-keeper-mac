@@ -53,6 +53,11 @@ the build and install commands again.
 
 1. Start Steam, logged in to the account that owns the game.
 2. Open **Core Keeper** from Applications.
+3. In the launch window, choose **Play with mods** or **Play without mods** (the game's safe mode).
+
+The game does not work correctly without Steam, so both buttons stay disabled until Steam is running; **Open Steam**
+starts it. Running is not the same as signed in: if you have just opened Steam, give it a moment. Characters or worlds
+that use mod items may lose them when played without mods (a precaution, not tested).
 
 If your cloud characters are missing the first time, don't create new ones: quit with the game's Quit button and open
 it again. Steam downloads cloud files as a session closes.
@@ -62,7 +67,8 @@ Windows-only game when the whole client runs in Windows mode, so this adds `@sSt
 Steam's `steam_dev.cfg`. While it is there, Mac versions of your **other** games are not kept up to date and Steam may
 not update itself. `./build.sh steam-undo` removes it. Without changing Steam you can also use *Add a Non-Steam Game*.
 
-Mods load by default and are untested. `./build.sh run -safemode` starts without them and writes `work/Player.log`.
+Mods are untested. For troubleshooting, `./build.sh run` skips the launch window and writes `work/Player.log` (add
+`-safemode` for no mods); it also needs Steam running.
 
 ## Saves
 
